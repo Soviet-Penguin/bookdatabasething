@@ -1,0 +1,143 @@
+<meta charset="UTF-8">
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Community Books</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+    }
+
+    #box {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 450px;
+      max-width: 90%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      transition: all 0.4s ease;
+    }
+
+    h1 {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    input {
+      margin: 12px 0;
+      padding: 12px;
+      width: 80%;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #74ebd5;
+      box-shadow: 0 0 8px rgba(116,235,213,0.5);
+    }
+
+    button {
+      margin: 12px 10px;
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Gradient buttons */
+    #login-btn { background: linear-gradient(45deg, #74ebd5, #ACB6E5); color: #fff; }
+    #signup-btn { background: linear-gradient(45deg, #FFB347, #FFCC33); color: #fff; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+    /* Forms & books fade animations */
+    .hidden { opacity: 0; max-height: 0; overflow: hidden; transition: all 0.5s ease; }
+    .visible { opacity: 1; max-height: 1000px; transition: all 0.5s ease; }
+
+    #books-section {
+      margin-top: 25px;
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+
+    ul {
+      text-align: left;
+      padding-left: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Add Book inputs */
+    #title, #author {
+      width: 48%;
+      margin-right: 4%;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      #box { width: 90%; padding: 40px 20px; }
+      #title, #author { width: 100%; margin: 6px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="box">
+  <h1>Community Books</h1>
+
+  <div id="auth-buttons" class="visible">
+    <button id="login-btn">Login</button>
+    <button id="signup-btn">Register</button>
+  </div>
+
+  <div id="login-form" class="hidden">
+    <input id="email" placeholder="Email"><br>
+    <input id="password" type="password" placeholder="Password"><br>
+    <button id="login-submit">Login</button>
+  </div>
+
+  <div id="signup-form" class="hidden">
+    <input id="email-signup" placeholder="Email"><br>
+    <input id="password-signup" type="password" placeholder="Password"><br>
+    <button id="signup-submit">Register</button>
+  </div>
+
+  <div id="books-section" class="hidden">
+    <input id="search" placeholder="Search books">
+    <button id="search-btn">Search</button>
+    <ul id="books"></ul>
+
+    <h3>Add Book</h3>
+    <input id="title" placeholder="Title">
+    <input id="author" placeholder="Author">
+    <button id="add-btn">Add</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
+
